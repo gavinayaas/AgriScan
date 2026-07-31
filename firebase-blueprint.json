@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Farmer profile details and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "locationName": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "primaryCrops": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "scans": {
+      "title": "Crop Disease Scan",
+      "description": "Historical crop diagnosis report and images",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "cropName": { "type": "string" },
+        "diseaseName": { "type": "string" },
+        "isHealthy": { "type": "boolean" },
+        "severity": { "type": "string" },
+        "severityPercent": { "type": "number" },
+        "confidencePercent": { "type": "number" },
+        "symptoms": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "causes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "chemicalTreatments": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "organicTreatments": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "preventiveMeasures": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "consultOfficerAlert": { "type": "string" },
+        "locationName": { "type": "string" },
+        "weatherTemp": { "type": "string" },
+        "weatherHumidity": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "cropName", "diseaseName"]
+    },
+    "notifications": {
+      "title": "Alert & Notification",
+      "description": "Push alerts for weather warnings and disease risks",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message"]
+    }
+  }
+}
