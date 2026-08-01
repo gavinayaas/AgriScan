@@ -74,7 +74,7 @@ export const RegionalOutbreaks: React.FC<RegionalOutbreaksProps> = ({
       console.warn('Could not read user outbreaks:', e);
     }
 
-    fetch('/api/outbreaks')
+    fetch('https://agriscan-api-fjyg.onrender.com/api/outbreaks')
       .then((res) => res.json())
       .then((data) => {
         setAlerts([...userReports, ...(data || [])]);

@@ -188,7 +188,7 @@ export const CropScanner: React.FC<CropScannerProps> = ({
       setTimeout(() => setAnalysisStep('Validating image plant tissue...'), 800);
       setTimeout(() => setAnalysisStep('Identifying disease pathogens & severity...'), 1800);
 
-      const res = await fetch('/api/analyze-crop', {
+      const res = await fetch('https://agriscan-api-fjyg.onrender.com/api/analyze-crop', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
